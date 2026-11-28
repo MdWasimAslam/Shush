@@ -475,7 +475,7 @@ class ShushWindow(QWidget):
         rrow.setSpacing(6)
         self.meeting_name = text_label("", "muted")
         rrow.addWidget(self.meeting_name, 1)
-        self.setup_arrow = icon_button("arrow", partial(self.show_page, "Setup"), "Open setup", 24)
+        self.setup_arrow = icon_button("arrow", partial(self.show_page, "Help"), "Connection help", 24)
         rrow.addWidget(self.setup_arrow)
         dl.addLayout(rrow)
         layout.addWidget(devs)
@@ -768,7 +768,6 @@ class ShushWindow(QWidget):
 
         links, ll = card()
         for title, btn_text, slot, role in (
-            ("Guided setup", "Open →", partial(self.show_page, "Setup"), "ghost"),
             ("Help & about", "Open →", partial(self.show_page, "Help"), "ghost"),
             ("Reset preferences", "Reset", self.reset_preferences, "danger"),
         ):
@@ -780,10 +779,6 @@ class ShushWindow(QWidget):
             r.addWidget(b)
             ll.addLayout(r)
         layout.addWidget(links)
-
-    def open_model_step(self):
-        self.wizard_step = 0
-        self.show_page("Setup")
 
     # ------------------------------------------------------------------ Setup (3 steps)
     def build_wizard(self, layout):
@@ -930,8 +925,8 @@ class ShushWindow(QWidget):
         ))
         tl.addWidget(HelpItem(
             "Model unavailable",
-            "Verify or re-download the local ONNX model files in Setup or Settings.",
-            button("Manage model", self.open_model_step),
+            "Verify or re-download the local ONNX model files in Settings.",
+            button("Verify / download", self.toggle_download),
         ))
         layout.addWidget(tr)
 
@@ -1194,10 +1189,9 @@ class ShushWindow(QWidget):
         with QSignalBlocker(self.hotkey_preset):
             self.hotkey_preset.setCurrentIndex(0)
         self.change_theme("light")
-        self.wizard_step = 0
         self.refresh_devices(preserve=False)
+        self.settings.setValue("setup_complete", True)
         self.settings_changed()
-        self.show_page("Setup")
         self.show_toast("Preferences reset")
 
     def skip_profile(self):
