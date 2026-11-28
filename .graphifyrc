@@ -1,0 +1,5 @@
+# Graphify project defaults for the Clario / VoxLock code graph.
+# Keep queries cheap: ~1500 tokens, 2 hops is enough for this repo.
+query_budget=1500
+query_depth=2
+viz_node_limit=5000

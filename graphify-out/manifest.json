@@ -1,0 +1,782 @@
+{
+  ".github/workflows/tests.yml": {
+    "mtime": 1795788862.9131556,
+    "seen": 1795862053.8565989,
+    "ast_hash": "2b0a0d69bc02fbdafd1676bf88e38a03",
+    "semantic_hash": ""
+  },
+  "packaging/windows/build.ps1": {
+    "mtime": 1795869876.303995,
+    "seen": 1795869890.4360366,
+    "ast_hash": "46fd40387e712ef721a715c41d566707",
+    "semantic_hash": ""
+  },
+  "packaging/windows/launch.py": {
+    "mtime": 1795860250.731369,
+    "seen": 1795862053.8566585,
+    "ast_hash": "28c3b254fb56f4967a47c98ec74813a0",
+    "semantic_hash": ""
+  },
+  "pyproject.toml": {
+    "mtime": 1795864730.380553,
+    "seen": 1795864767.4811473,
+    "ast_hash": "bc56a9e7fdba81509d5c7eb5a48645b9",
+    "semantic_hash": ""
+  },
+  "tests/e2e_livekit.py": {
+    "mtime": 1795788862.995601,
+    "seen": 1795862053.8566637,
+    "ast_hash": "565b0c212704f3cadfaf7c84dc1fcdd1",
+    "semantic_hash": ""
+  },
+  "tests/test_desktop_model.py": {
+    "mtime": 1795862951.1289716,
+    "seen": 1795863141.0845537,
+    "ast_hash": "f723d40a3f8dfb0daf8c07cf15ef806a",
+    "semantic_hash": ""
+  },
+  "tests/test_flush.py": {
+    "mtime": 1795788862.9965994,
+    "seen": 1795862053.856669,
+    "ast_hash": "0f7512d58a4b495ede225842be074897",
+    "semantic_hash": ""
+  },
+  "tests/test_live.py": {
+    "mtime": 1795859409.1926272,
+    "seen": 1795862053.8566716,
+    "ast_hash": "3665bd3267524d745750ca9781c5722a",
+    "semantic_hash": ""
+  },
+  "tests/test_livekit.py": {
+    "mtime": 1795788862.9965994,
+    "seen": 1795862053.856675,
+    "ast_hash": "d12bdeefe8c15b5cf64b5607dc43c679",
+    "semantic_hash": ""
+  },
+  "tests/test_noise.py": {
+    "mtime": 1795869679.8182511,
+    "seen": 1795869849.826307,
+    "ast_hash": "ae500ad5614c4df0b86d7fbc3bc4935f",
+    "semantic_hash": ""
+  },
+  "tests/test_pipecat.py": {
+    "mtime": 1795788862.9965994,
+    "seen": 1795862053.8566794,
+    "ast_hash": "e88bc2c6e1f979bc3189604f5e3f846b",
+    "semantic_hash": ""
+  },
+  "tests/test_sample_length.py": {
+    "mtime": 1795788862.9965994,
+    "seen": 1795862053.8566818,
+    "ast_hash": "bb9966ed3f8f6e8d9265599e5f01152a",
+    "semantic_hash": ""
+  },
+  "voxlock/__init__.py": {
+    "mtime": 1795788862.9990103,
+    "seen": 1795862053.8567042,
+    "ast_hash": "63963bdbab595d4e674fbc517c68cb39",
+    "semantic_hash": ""
+  },
+  "voxlock/__main__.py": {
+    "mtime": 1795788862.9990103,
+    "seen": 1795862053.856707,
+    "ast_hash": "5bd0e02db4907bf4e435e5d770256fef",
+    "semantic_hash": ""
+  },
+  "voxlock/cli.py": {
+    "mtime": 1795788863.0004363,
+    "seen": 1795862053.85671,
+    "ast_hash": "7ddc3e71af7747cf70e33943c3c39e18",
+    "semantic_hash": ""
+  },
+  "voxlock/core.py": {
+    "mtime": 1795859548.4816453,
+    "seen": 1795862053.856712,
+    "ast_hash": "cccec2c7360a79af226d7cbde365e5b1",
+    "semantic_hash": ""
+  },
+  "voxlock/desktop.py": {
+    "mtime": 1795872433.4921718,
+    "seen": 1795872454.855145,
+    "ast_hash": "12215fef5940ed03f15211f1cbb28ca9",
+    "semantic_hash": ""
+  },
+  "voxlock/desktop_model.py": {
+    "mtime": 1795862435.2567627,
+    "seen": 1795863141.0846505,
+    "ast_hash": "4b3df9615669352e164a182afbdd193e",
+    "semantic_hash": ""
+  },
+  "voxlock/desktop_ui.py": {
+    "mtime": 1795872195.7939403,
+    "seen": 1795872219.742649,
+    "ast_hash": "609fe66c4b208a3559972faefe29ee2f",
+    "semantic_hash": ""
+  },
+  "voxlock/live_mic.py": {
+    "mtime": 1795869563.1077104,
+    "seen": 1795869849.8263254,
+    "ast_hash": "7f63cf90e8f17265c5b07bd87fe29524",
+    "semantic_hash": ""
+  },
+  "voxlock/livekit.py": {
+    "mtime": 1795788863.0004363,
+    "seen": 1795862053.85672,
+    "ast_hash": "3cd4b15eef07531c97fb4cf2fcfe79bc",
+    "semantic_hash": ""
+  },
+  "voxlock/noise.py": {
+    "mtime": 1795869559.6120522,
+    "seen": 1795869849.8263283,
+    "ast_hash": "9b2cbb6d5fda30f88d337b6541ea320c",
+    "semantic_hash": ""
+  },
+  "voxlock/pipecat.py": {
+    "mtime": 1795788863.0014355,
+    "seen": 1795862053.8567233,
+    "ast_hash": "65721b7d3cb0f5ad2c18b3bcf11af44c",
+    "semantic_hash": ""
+  },
+  "voxlock/realtime.py": {
+    "mtime": 1795859548.9978683,
+    "seen": 1795862053.8567245,
+    "ast_hash": "17c78adc24d029844d5d91e9c994ed7b",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795871709.4904976,
+    "seen": 1795871833.095711,
+    "ast_hash": "cd303dac78f5f725954c19eaff09df24",
+    "semantic_hash": ""
+  },
+  "packaging/windows/THIRD-PARTY.md": {
+    "mtime": 1795860252.4293325,
+    "seen": 1795862053.8567977,
+    "ast_hash": "dee7ff34114f6104ce69e3ba1cda25ff",
+    "semantic_hash": ""
+  },
+  "packaging/windows/licenses/PortAudio.txt": {
+    "mtime": 1795860276.1692774,
+    "seen": 1795862053.8567991,
+    "ast_hash": "26107732c2ab637c5710446fcfaf02df",
+    "semantic_hash": ""
+  },
+  "packaging/windows/licenses/Qt-GPL-3.0.txt": {
+    "mtime": 1795860275.8100264,
+    "seen": 1795862053.856801,
+    "ast_hash": "d32239bcb673463ab874e80d47fae504",
+    "semantic_hash": ""
+  },
+  "packaging/windows/licenses/Qt-LGPL-3.0.txt": {
+    "mtime": 1795860275.4373477,
+    "seen": 1795862053.8568022,
+    "ast_hash": "e6a600fd5e1d9cbde2d983680233ad02",
+    "semantic_hash": ""
+  },
+  ".claude/settings.json": {
+    "mtime": 1795862176.8037117,
+    "seen": 1795862358.4201005,
+    "ast_hash": "d5a094f0cf09e316bd247e6bb7567fc7",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1795870509.2046716,
+    "seen": 1795870525.0074759,
+    "ast_hash": "ac21f324072c018a5de111f7ec30eea5",
+    "semantic_hash": ""
+  },
+  "voxlock/desktop_windows.py": {
+    "mtime": 1795870282.6455266,
+    "seen": 1795870327.7104385,
+    "ast_hash": "22a51b6cc73a8744d7402885c97f2dfe",
+    "semantic_hash": ""
+  },
+  ".claude/skills/karpathy-guidelines/SKILL.md": {
+    "mtime": 1795864416.0105562,
+    "seen": 1795864610.6118755,
+    "ast_hash": "568fe33228692e85543530ce376f695f",
+    "semantic_hash": ""
+  },
+  "research/bench/aic_run.py": {
+    "mtime": 1795788862.9205534,
+    "seen": 1795865273.6376925,
+    "ast_hash": "a98be2c5e21fac3d98322a2816eb0aaa",
+    "semantic_hash": ""
+  },
+  "research/bench/ami_times.py": {
+    "mtime": 1795788862.9205534,
+    "seen": 1795865273.637695,
+    "ast_hash": "cff03abef91e25c23b7412f5da303a83",
+    "semantic_hash": ""
+  },
+  "research/bench/baselines.py": {
+    "mtime": 1795788862.9205534,
+    "seen": 1795865273.6376965,
+    "ast_hash": "a8b22e5fc1e3957a1446201596da8eb8",
+    "semantic_hash": ""
+  },
+  "research/bench/cpu.py": {
+    "mtime": 1795788862.9205534,
+    "seen": 1795865273.6376984,
+    "ast_hash": "c78614ef6b4207c2491dc6a0b0fcb167",
+    "semantic_hash": ""
+  },
+  "research/bench/elevenlabs_run.py": {
+    "mtime": 1795788862.9205534,
+    "seen": 1795865273.6376998,
+    "ast_hash": "ee70dabfb0b39eb6ae376e6d76f598e8",
+    "semantic_hash": ""
+  },
+  "research/bench/gpu.py": {
+    "mtime": 1795788862.9205534,
+    "seen": 1795865273.6377013,
+    "ast_hash": "97fb20acb7b4794d09e4e740c246d59a",
+    "semantic_hash": ""
+  },
+  "research/bench/krisp_bench.py": {
+    "mtime": 1795788862.9220693,
+    "seen": 1795865273.6377032,
+    "ast_hash": "7a6d9a92df7267f7b0e9a44c8c0a19f3",
+    "semantic_hash": ""
+  },
+  "research/bench/livekit_cpu.py": {
+    "mtime": 1795788862.9220693,
+    "seen": 1795865273.6377046,
+    "ast_hash": "d17daaeee17c6f7ea639ba49da505c1d",
+    "semantic_hash": ""
+  },
+  "research/bench/package_run.py": {
+    "mtime": 1795788862.9220693,
+    "seen": 1795865273.6377063,
+    "ast_hash": "89e1d3cf002984ae6b7046c664914611",
+    "semantic_hash": ""
+  },
+  "research/bench/publish_table.py": {
+    "mtime": 1795788862.9220693,
+    "seen": 1795865273.6377075,
+    "ast_hash": "92ad4cc68e15a397324f875ecde00fc9",
+    "semantic_hash": ""
+  },
+  "research/bench/results/elevenlabs_clips.json": {
+    "mtime": 1795788862.9235,
+    "seen": 1795865273.6377096,
+    "ast_hash": "ae9a65bd8af2da4554519a2efc716edb",
+    "semantic_hash": ""
+  },
+  "research/bench/sanas_run.py": {
+    "mtime": 1795788862.9254992,
+    "seen": 1795865273.637711,
+    "ast_hash": "3f5ff98c4c8d9e23b99e267064a3fc51",
+    "semantic_hash": ""
+  },
+  "research/bench/score_v2.py": {
+    "mtime": 1795788862.9254992,
+    "seen": 1795865273.6377125,
+    "ast_hash": "73769bc1ed37753cee7cba250d33953c",
+    "semantic_hash": ""
+  },
+  "research/demo/clips.json": {
+    "mtime": 1795788862.9310117,
+    "seen": 1795865273.6377137,
+    "ast_hash": "8604dd0e1771ca2aa6b596d51114af2a",
+    "semantic_hash": ""
+  },
+  "research/demo/ort/ort-wasm-simd-threaded.mjs": {
+    "mtime": 1795788862.9310117,
+    "seen": 1795865273.6377149,
+    "ast_hash": "b0b8294b4824e85cdc4e962e879aaee6",
+    "semantic_hash": ""
+  },
+  "research/demo/ort/ort.wasm.min.js": {
+    "mtime": 1795788862.9891696,
+    "seen": 1795865273.6377163,
+    "ast_hash": "981b5607e99754b3bf1e2acadb64dce5",
+    "semantic_hash": ""
+  },
+  "research/demo/serve.py": {
+    "mtime": 1795788862.9891696,
+    "seen": 1795865273.6377175,
+    "ast_hash": "f7a221f087534d5062d7f2c4e34ece6e",
+    "semantic_hash": ""
+  },
+  "research/demo/voxlock-demo.js": {
+    "mtime": 1795788862.9921975,
+    "seen": 1795865273.6377187,
+    "ast_hash": "9540b7f2dc3fed6b38148fc623fbf2ce",
+    "semantic_hash": ""
+  },
+  "research/demo/worker.js": {
+    "mtime": 1795788862.9921975,
+    "seen": 1795865273.6377203,
+    "ast_hash": "9042d87922a8c7e750604a410709d7b6",
+    "semantic_hash": ""
+  },
+  "research/examples/livekit_agent.py": {
+    "mtime": 1795788862.9921975,
+    "seen": 1795865273.6377215,
+    "ast_hash": "cdb7ab4f4419252094f98289d267a4f4",
+    "semantic_hash": ""
+  },
+  "research/examples/pipecat_bot.py": {
+    "mtime": 1795788862.9921975,
+    "seen": 1795865273.637723,
+    "ast_hash": "77893447f1ae1d0877da9159c9f16802",
+    "semantic_hash": ""
+  },
+  "research/export_onnx.py": {
+    "mtime": 1795788862.9932034,
+    "seen": 1795865273.6377244,
+    "ast_hash": "5140bee0b122c6179c948882efdc5363",
+    "semantic_hash": ""
+  },
+  "research/integrations/livekit-plugins-voxlock/livekit/plugins/voxlock/__init__.py": {
+    "mtime": 1795788862.9945989,
+    "seen": 1795865273.6377256,
+    "ast_hash": "cc9b267b6757434c62eb4aaff2f915b9",
+    "semantic_hash": ""
+  },
+  "research/integrations/livekit-plugins-voxlock/pyproject.toml": {
+    "mtime": 1795788862.9945989,
+    "seen": 1795865273.637727,
+    "ast_hash": "22b6d5caa6b796d98876a52884d9ed86",
+    "semantic_hash": ""
+  },
+  "research/isolate.py": {
+    "mtime": 1795788862.9945989,
+    "seen": 1795865273.6377285,
+    "ast_hash": "55562cae0504ccf042c6844eb1c64eb1",
+    "semantic_hash": ""
+  },
+  "research/quantize.py": {
+    "mtime": 1795788862.995601,
+    "seen": 1795865273.63773,
+    "ast_hash": "c9a515d44cf21eb5b21e04b71a82e4be",
+    "semantic_hash": ""
+  },
+  "research/train/ami_headset_set.py": {
+    "mtime": 1795788862.9980092,
+    "seen": 1795865273.637731,
+    "ast_hash": "2862c3aa2c7a45198bccf14071388aae",
+    "semantic_hash": ""
+  },
+  "research/train/ami_inject.py": {
+    "mtime": 1795788862.9980092,
+    "seen": 1795865273.6377325,
+    "ast_hash": "f068a2f5398e3f166a3fa9e7aaeb37c9",
+    "semantic_hash": ""
+  },
+  "research/train/ami_train_prep.py": {
+    "mtime": 1795788862.9980092,
+    "seen": 1795865273.6377337,
+    "ast_hash": "b7f45be00c06a12ea489a00a535b70b7",
+    "semantic_hash": ""
+  },
+  "research/train/build_mix.py": {
+    "mtime": 1795788862.9980092,
+    "seen": 1795865273.637735,
+    "ast_hash": "159fab67d55041754fbc5046dcac8b43",
+    "semantic_hash": ""
+  },
+  "research/train/prep_roomtone.py": {
+    "mtime": 1795788862.9990103,
+    "seen": 1795865273.6377366,
+    "ast_hash": "45473a988ab06cbdc3c646b110396a7b",
+    "semantic_hash": ""
+  },
+  "research/train/train.py": {
+    "mtime": 1795788862.9990103,
+    "seen": 1795865273.6377375,
+    "ast_hash": "e6acbbca92becef6ef2a2b87f585b4d5",
+    "semantic_hash": ""
+  },
+  "research/train/train3.py": {
+    "mtime": 1795788862.9990103,
+    "seen": 1795865273.637739,
+    "ast_hash": "5b29d85ad72eff3da4674f30d1ab1468",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/__init__.py": {
+    "mtime": 1795788863.001939,
+    "seen": 1795865273.6377404,
+    "ast_hash": "07226e29098b0037293cf3f83b9d797e",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/bin/average_model.py": {
+    "mtime": 1795788863.001939,
+    "seen": 1795865273.6377416,
+    "ast_hash": "8c27751e667148a2246d214aba80ab50",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/bin/export_jit.py": {
+    "mtime": 1795788863.0029435,
+    "seen": 1795865273.6377428,
+    "ast_hash": "04a67600cfe1c812a614ff76e823dc18",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/bin/infer.py": {
+    "mtime": 1795788863.0029435,
+    "seen": 1795865273.6377442,
+    "ast_hash": "7b58c8cdcf7b78e62c97c95982164438",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/bin/score.py": {
+    "mtime": 1795788863.0029435,
+    "seen": 1795865273.6377454,
+    "ast_hash": "464f6b24f636295d3652408e1f74ce69",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/bin/train.py": {
+    "mtime": 1795788863.0029435,
+    "seen": 1795865273.6377466,
+    "ast_hash": "2412697e6e9bc755c6f44238c305454e",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/cli/__init__.py": {
+    "mtime": 1795788863.0029435,
+    "seen": 1795865273.6377482,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/cli/extractor.py": {
+    "mtime": 1795788863.0039475,
+    "seen": 1795865273.6377494,
+    "ast_hash": "a000348b2d50bbf1be0a7995fddb6e15",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/cli/hub.py": {
+    "mtime": 1795788863.0039475,
+    "seen": 1795865273.6377509,
+    "ast_hash": "8cdd3d8971b2ff10d2b9b228bbc3ce48",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/cli/utils.py": {
+    "mtime": 1795788863.0039475,
+    "seen": 1795865273.6377523,
+    "ast_hash": "19c529357fe01eaff3da126e2454c2bd",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/dataset/FRAM_RIR.py": {
+    "mtime": 1795788863.0039475,
+    "seen": 1795865273.6377535,
+    "ast_hash": "2d5cfc99d291097ef38ca0c7efe1956d",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/dataset/collate.py": {
+    "mtime": 1795788863.0049467,
+    "seen": 1795865273.637755,
+    "ast_hash": "e653355dddcf8e31997b46183c152178",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/dataset/cues.py": {
+    "mtime": 1795788863.0049467,
+    "seen": 1795865273.637756,
+    "ast_hash": "2edc8ccf054fd37318b19baa2d42164b",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/dataset/dataset.py": {
+    "mtime": 1795788863.0049467,
+    "seen": 1795865273.6377573,
+    "ast_hash": "a6a3159ff9a4c894412aca910838ccbd",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/dataset/lmdb_data.py": {
+    "mtime": 1795788863.0049467,
+    "seen": 1795865273.6377587,
+    "ast_hash": "6c3cffc4739dbc506716f2f768059815",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/dataset/processor.py": {
+    "mtime": 1795788863.0059478,
+    "seen": 1795865273.63776,
+    "ast_hash": "eb9d4cf504b5b429fa44235e8b22666a",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/dataset/processor_speaker.py": {
+    "mtime": 1795788863.0059478,
+    "seen": 1795865273.6377614,
+    "ast_hash": "51d3c4b47ba1c1086f52ab317d119791",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/dataset/timeline.py": {
+    "mtime": 1795788863.0059478,
+    "seen": 1795865273.6377625,
+    "ast_hash": "3e809b78d9540ca68e50fc9056e43814",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/dataset/vad.py": {
+    "mtime": 1795788863.0069475,
+    "seen": 1795865273.6377637,
+    "ast_hash": "904b772e6b8f76247f858bcc23c37c37",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/models/__init__.py": {
+    "mtime": 1795788863.0069475,
+    "seen": 1795865273.6377654,
+    "ast_hash": "f160ff2346e8463c095156e55e597e24",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/models/tse_bsrnn_spk.py": {
+    "mtime": 1795788863.0069475,
+    "seen": 1795865273.637768,
+    "ast_hash": "ff4cb2a57eb3a9bc33395b30c50cbd4e",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/modules/__init__.py": {
+    "mtime": 1795788863.0069475,
+    "seen": 1795865273.6377695,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/modules/common/__init__.py": {
+    "mtime": 1795788863.007947,
+    "seen": 1795865273.637771,
+    "ast_hash": "2192ec02932b237ccf1a9f16873dd565",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/modules/common/deep_update.py": {
+    "mtime": 1795788863.007947,
+    "seen": 1795865273.6377723,
+    "ast_hash": "988fb2942838e2825d8e02eb3a1a4313",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/modules/common/get_layer_from_string.py": {
+    "mtime": 1795788863.007947,
+    "seen": 1795865273.6377738,
+    "ast_hash": "288219c916d2a7d9fb96d8960c517d29",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/modules/common/norm.py": {
+    "mtime": 1795788863.007947,
+    "seen": 1795865273.6377752,
+    "ast_hash": "ee0e95536932ce5b120759c4995e297d",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/modules/feature/speech.py": {
+    "mtime": 1795788863.0089476,
+    "seen": 1795865273.6377764,
+    "ast_hash": "8ef159e2f25909f4b97f1df0199736d2",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/modules/fusion/film.py": {
+    "mtime": 1795788863.0089476,
+    "seen": 1795865273.6377776,
+    "ast_hash": "e617ee84042379c52d1787e0e9573624",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/modules/fusion/speech.py": {
+    "mtime": 1795788863.0089476,
+    "seen": 1795865273.637779,
+    "ast_hash": "20f0abe291ae1cdf280281511b66f840",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/modules/separator/bsrnn.py": {
+    "mtime": 1795788863.0089476,
+    "seen": 1795865273.6377804,
+    "ast_hash": "02380f070a5bf207c57941609c976b6f",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/modules/speaker/encoder.py": {
+    "mtime": 1795788863.009947,
+    "seen": 1795865273.637782,
+    "ast_hash": "976b1ba57d6624466dbf2cc38d3c1ecc",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/modules/speaker/spk_frontend.py": {
+    "mtime": 1795788863.009947,
+    "seen": 1795865273.6377833,
+    "ast_hash": "4ffc545998f4019c95e2353d1df4e408",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/modules/speaker/usef.py": {
+    "mtime": 1795788863.009947,
+    "seen": 1795865273.6377845,
+    "ast_hash": "e98efa8a674a48af0d158464de4d9b48",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/utils/abs_loss.py": {
+    "mtime": 1795788863.009947,
+    "seen": 1795865273.6377857,
+    "ast_hash": "87f998578ddbda2aa71f65225f1e042d",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/utils/checkpoint.py": {
+    "mtime": 1795788863.010947,
+    "seen": 1795865273.637787,
+    "ast_hash": "3ee28bd8a43d9d104290ac7658e3ce85",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/utils/datadir_writer.py": {
+    "mtime": 1795788863.010947,
+    "seen": 1795865273.6377885,
+    "ast_hash": "5134f4e2b7d8ba4813f0e0ba6dcddbde",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/utils/dnsmos.py": {
+    "mtime": 1795788863.010947,
+    "seen": 1795865273.6377897,
+    "ast_hash": "7715e0ddcc608b85dd5af27f939c7f1e",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/utils/executor.py": {
+    "mtime": 1795788863.010947,
+    "seen": 1795865273.6377912,
+    "ast_hash": "2de21d5d7904e19cfc4931e8d60de173",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/utils/file_utils.py": {
+    "mtime": 1795788863.010947,
+    "seen": 1795865273.6377926,
+    "ast_hash": "9c904cd6c95e76314fca41abdabfe292",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/utils/funcs.py": {
+    "mtime": 1795788863.010947,
+    "seen": 1795865273.6377938,
+    "ast_hash": "0e6020776970ff243bf08a039c80716d",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/utils/losses.py": {
+    "mtime": 1795788863.0124507,
+    "seen": 1795865273.6377952,
+    "ast_hash": "5ec84b580c5264135b4b379a7736f8b6",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/utils/schedulers.py": {
+    "mtime": 1795788863.0124507,
+    "seen": 1795865273.6377966,
+    "ast_hash": "dca66c5d7cc5341ac4b03fd025592d0d",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/utils/score.py": {
+    "mtime": 1795788863.0124507,
+    "seen": 1795865273.6377978,
+    "ast_hash": "09a4bf298134c7104c9f9630f365ece0",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/utils/signal.py": {
+    "mtime": 1795788863.0129633,
+    "seen": 1795865273.6377993,
+    "ast_hash": "b99329040cde4e3601e94739fbdeed43",
+    "semantic_hash": ""
+  },
+  "research/wesep/wesep/utils/utils.py": {
+    "mtime": 1795788863.0129633,
+    "seen": 1795865273.6378007,
+    "ast_hash": "2ae88edea7491489a5f5facc477512bd",
+    "semantic_hash": ""
+  },
+  "research/CHANGELOG.md": {
+    "mtime": 1795788862.9131556,
+    "seen": 1795865273.6378522,
+    "ast_hash": "92afdee5cbc4d02c31f319b850fb34de",
+    "semantic_hash": ""
+  },
+  "research/bench/results/TABLE_ami.md": {
+    "mtime": 1795788862.9220693,
+    "seen": 1795865273.6378536,
+    "ast_hash": "5395d1a81fa00629a20115cc3998346e",
+    "semantic_hash": ""
+  },
+  "research/bench/results/TABLE_krisp.md": {
+    "mtime": 1795788862.9235,
+    "seen": 1795865273.6378553,
+    "ast_hash": "4057b16609513abc99454a057b604c61",
+    "semantic_hash": ""
+  },
+  "research/demo/index.html": {
+    "mtime": 1795788862.9310117,
+    "seen": 1795865273.6378565,
+    "ast_hash": "97b23252c13ffa4acbb4dbe4e5f38d3d",
+    "semantic_hash": ""
+  },
+  "research/integrations/livekit-plugins-voxlock/README.md": {
+    "mtime": 1795788862.9932034,
+    "seen": 1795865273.6378582,
+    "ast_hash": "5251611f114c69b2e6e6018e7f0d0acb",
+    "semantic_hash": ""
+  },
+  "research/requirements.txt": {
+    "mtime": 1795788862.995601,
+    "seen": 1795865273.6378596,
+    "ast_hash": "c6607c1812f8a7cbee8f81ddc72a7633",
+    "semantic_hash": ""
+  },
+  "research/assets/demo-play.jpg": {
+    "mtime": 1795788862.9146342,
+    "seen": 1795865273.6378608,
+    "ast_hash": "6125591b1ae9de1d8f2c9b0f6354d4a2",
+    "semantic_hash": ""
+  },
+  "research/assets/results.png": {
+    "mtime": 1795788862.9194827,
+    "seen": 1795865273.6378622,
+    "ast_hash": "692ef83d0a05fd88896efb3c0853d338",
+    "semantic_hash": ""
+  },
+  "research/assets/demo.mp4": {
+    "mtime": 1795788862.9184794,
+    "seen": 1795865273.6378634,
+    "ast_hash": "4e6ead89d12dad83e92a54116a5207cd",
+    "semantic_hash": ""
+  },
+  "research/demo/audio/bystander_000_off.mp3": {
+    "mtime": 1795788862.927003,
+    "seen": 1795865273.6378646,
+    "ast_hash": "0543b755626b0a5d92a370641b571857",
+    "semantic_hash": ""
+  },
+  "research/demo/audio/bystander_000_on.mp3": {
+    "mtime": 1795788862.9280076,
+    "seen": 1795865273.637866,
+    "ast_hash": "8146a8049f06efd52c1739951d95f116",
+    "semantic_hash": ""
+  },
+  "research/demo/audio/tail_024_off.mp3": {
+    "mtime": 1795788862.9290118,
+    "seen": 1795865273.6378672,
+    "ast_hash": "e9d8ba0a944cbd667c721c10d143c1d3",
+    "semantic_hash": ""
+  },
+  "research/demo/audio/tail_024_on.mp3": {
+    "mtime": 1795788862.9300115,
+    "seen": 1795865273.637869,
+    "ast_hash": "158f9a2ca1286b54eeabe9df50b8966c",
+    "semantic_hash": ""
+  },
+  "research/demo/audio/tail_028_off.mp3": {
+    "mtime": 1795788862.9300115,
+    "seen": 1795865273.63787,
+    "ast_hash": "58f4034c7864eb151d2b6a827d72cedc",
+    "semantic_hash": ""
+  },
+  "research/demo/audio/tail_028_on.mp3": {
+    "mtime": 1795788862.9310117,
+    "seen": 1795865273.6378713,
+    "ast_hash": "a12dbb493c9d13eb479c2c6b27c424f3",
+    "semantic_hash": ""
+  },
+  "research/demo/talker.mp3": {
+    "mtime": 1795788862.9906747,
+    "seen": 1795865273.6378727,
+    "ast_hash": "2852666233c3c57b05991d4d63b9e4cc",
+    "semantic_hash": ""
+  },
+  "voxlock/desktop_theme.py": {
+    "mtime": 1795868696.88755,
+    "seen": 1795869258.6824405,
+    "ast_hash": "02b7f6be38ba26d3526f79f7f6557281",
+    "semantic_hash": ""
+  },
+  "voxlock/assets/fonts/OFL.txt": {
+    "mtime": 1795865724.0279856,
+    "seen": 1795866188.942911,
+    "ast_hash": "5e95cb23ed621124015c5d23224ba2d3",
+    "semantic_hash": ""
+  },
+  "tests/test_desktop_ui.py": {
+    "mtime": 1795871027.6750762,
+    "seen": 1795871059.4723957,
+    "ast_hash": "ccf7247374313a249acc1366e76f5e94",
+    "semantic_hash": ""
+  }
+}
