@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>shüsh — Your voice. Nothing else.</title>
+  <meta name="description" content="Real-time local AI voice isolation for Windows calls. Keeps your voice clear and removes background voices and noise." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F7F2;
+      --surface: #FFFFFF;
+      --ink: #182B24;
+      --muted: #5E6D63;
+      --line: #DCE3DA;
+      --hero: #182B24;
+      --hero-ink: #F0F5EC;
+      --hero-muted: #BDCBBD;
+      --accent: #B7E35D;
+      --green: #356C40;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--ink);
+    }
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-link:hover { color: var(--ink); }
+    .hero {
+      background: var(--hero);
+      color: var(--hero-ink);
+      border-radius: 20px;
+      padding: 48px 36px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(24, 43, 36, 0.14);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(183, 227, 93, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(183, 227, 93, 0.35);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .subtitle {
+      color: var(--hero-muted);
+      font-size: 17px;
+      max-width: 580px;
+      margin-bottom: 28px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--hero-ink);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(240, 245, 236, 0.22);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.06); }
+    .meta {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--hero-muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: var(--green); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#"><span class="brand-dot"></span>shüsh</a>
+      <a class="nav-link" href="https://github.com/MdWasimAslam/Shush" target="_blank" rel="noopener">GitHub →</a>
+    </header>
+
+    <section class="hero">
+      <div class="pill" id="release-pill">Windows 10 / 11 · 100% Local AI</div>
+      <h1>Your voice. Nothing else.</h1>
+      <p class="subtitle">
+        Real-time caller voice isolation for Windows. Keeps your voice crystal clear and removes background talkers and steady room noise — completely on your CPU.
+      </p>
+      <div class="actions">
+        <a class="btn-primary" id="download-btn" href="https://github.com/MdWasimAslam/Shush/releases/latest/download/Shush-Windows-x64-Setup.exe">
+          ⬇ Download for Windows (.exe)
+        </a>
+        <a class="btn-secondary" href="https://github.com/MdWasimAslam/Shush/releases/latest" target="_blank" rel="noopener">
+          Release notes
+        </a>
+      </div>
+      <div class="meta" id="release-meta">64-bit Windows installer · Built on VoxLock</div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>100% On-Device</h2>
+        <p>Runs locally with ONNX Runtime. No cloud servers, no subscriptions, and your audio never leaves your PC.</p>
+      </div>
+      <div class="card">
+        <h2>Isolates Only You</h2>
+        <p>Locks onto your voice automatically (or with a 5-second sample) to silence nearby chatter, TV, and fans.</p>
+      </div>
+      <div class="card">
+        <h2>Ready for Every Call</h2>
+        <p>Routes cleaned microphone audio via VB-CABLE into Zoom, Microsoft Teams, Discord, and Google Meet.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        Built on <a href="https://github.com/arbazsiddiqui/voxlock" target="_blank" rel="noopener">VoxLock</a> by Arbaz Siddiqui &amp;
+        <a href="https://github.com/REAL-TSE/wesep-real-tse" target="_blank" rel="noopener">REAL-TSE / WeSep</a> ·
+        Uses <a href="https://vb-audio.com/Cable/" target="_blank" rel="noopener">VB-CABLE</a>
+      </div>
+      <div>Apache-2.0 License</div>
+    </footer>
+  </div>
+
+  <script>
+    fetch("https://api.github.com/repos/MdWasimAslam/Shush/releases/latest")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        if (!rel) return;
+        const tag = rel.tag_name || "";
+        const pill = document.getElementById("release-pill");
+        const meta = document.getElementById("release-meta");
+        if (tag) pill.textContent = `Latest ${tag} · Windows 10 / 11`;
+        const asset = (rel.assets || []).find((a) => a.name === "Shush-Windows-x64-Setup.exe")
+          || (rel.assets || []).find((a) => a.name.endsWith(".exe"));
+        if (asset) {
+          document.getElementById("download-btn").href = asset.browser_download_url;
+          const mb = (asset.size / (1024 * 1024)).toFixed(1);
+          meta.textContent = `${asset.name} · ${mb} MB · 64-bit Windows installer`;
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
