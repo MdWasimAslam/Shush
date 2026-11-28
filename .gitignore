@@ -1,14 +1,24 @@
+# Python
 __pycache__/
+*.py[cod]
 .venv/
-ckpt/
-data/
-onnx/
-demo/models/
-*.pt
-hf/
-CLAUDE.md
+.pytest_cache/
+*.egg-info/
+
+# Packaging & build outputs
 build/
 dist/
-*.egg-info/
-README.pypi.md
+
+# Node (if used for research/demo)
+node_modules/
+
+# Local model weights
 /models/
+voxlock/models/
+
+# Local agent config
+CLAUDE.md
+
+# OS
+Thumbs.db
+.DS_Store

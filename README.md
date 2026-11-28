@@ -1,47 +1,39 @@
-# Shush
+# shüsh
 
-Real-time caller voice isolation for Windows (built on VoxLock). Keeps your voice clear and removes background voices and steady noise.
+**Your voice. Nothing else.**  
+Real-time, 100% local AI voice isolation for Windows calls. Silences background talkers and room noise on your CPU.
 
-## Project installation (from source)
+[**Download for Windows (.exe)**](https://github.com/MdWasimAslam/Shush/releases/latest/download/Shush-Windows-x64-Setup.exe) · [**Website**](https://mdwasimaslam.github.io/Shush/) · [**All Releases**](https://github.com/MdWasimAslam/Shush/releases/latest)
 
-Requires Python 3.9 or newer. From the repo folder in PowerShell:
+---
+
+## Highlights
+
+- **100% Local**: Runs on-device with ONNX Runtime (~74 MB INT8 model, SHA-256 verified).
+- **Target Voice Isolation**: Locks onto your voice automatically or via a 5-second sample.
+- **Call-App Ready**: Routes clean audio via VB-CABLE to Zoom, Teams, Discord, and Google Meet.
+
+## Install from Source
+
+Requires Python 3.9+:
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ".[desktop]"
 ```
 
-## What to use when
+## Commands
 
-- **Testing code changes right away (fastest, no build needed):**
-  ```powershell
-  .venv\Scripts\python.exe -m voxlock.desktop
-  ```
-- **Rebuilding just the portable `.exe` after editing code:**
-  ```powershell
-  .venv\Scripts\python.exe -m PyInstaller --noconfirm packaging/windows/Shush.spec
-  ```
-  Then run `.\dist\Shush\Shush.exe`.
-- **Building both the portable `.exe` and the Windows installer:**
-  ```powershell
-  .\packaging\windows\build.ps1
-  ```
-  Outputs:
-  - App: `dist\Shush\Shush.exe`
-  - Installer: `dist\Shush-1.3.1-Windows-x64-Setup.exe`
-- **Running the already-built portable app:**
-  ```powershell
-  .\dist\Shush\Shush.exe
-  ```
-- **Launching with preferences wiped (clean slate):**
-  ```powershell
-  Stop-Process -Name Shush -Force -ErrorAction SilentlyContinue
-  Remove-Item "$env:LOCALAPPDATA\Shush\settings.ini" -ErrorAction SilentlyContinue
-  .\dist\Shush\Shush.exe
-  ```
-  Deletes `settings.ini` from `%LOCALAPPDATA%\Shush`, so onboarding runs again and every setting returns to its default. Your voice reference (`voice_reference.wav`) is kept.
+| When you want to… | Command |
+|---|---|
+| Run from source (fastest for testing) | `.venv\Scripts\python.exe -m voxlock.desktop` |
+| Run the built portable app | `.\dist\Shush\Shush.exe` |
+| Stop a running `Shush.exe` (before rebuilding) | `Stop-Process -Name Shush -Force -ErrorAction SilentlyContinue` |
+| Reset local settings (re-open onboarding) | `Remove-Item "$env:LOCALAPPDATA\Shush\settings.ini" -ErrorAction SilentlyContinue` |
+| Rebuild only `Shush.exe` | `.venv\Scripts\python.exe -m PyInstaller --noconfirm packaging/windows/Shush.spec` |
+| Build both `.exe` and Windows installer | `.\packaging\windows\build.ps1` |
 
-> **Tip:** Onboarding runs automatically on first launch. To open it again later, go to **Settings → Guided setup** (or **Settings → Reset preferences**).
+> **Releases:** Every push to `main` automatically builds and publishes a new Windows installer via [GitHub Actions](.github/workflows/release.yml).
 
 ## License
 
