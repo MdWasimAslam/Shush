@@ -4,24 +4,29 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>shüsh — Your voice. Nothing else.</title>
-  <meta name="description" content="Real-time local AI voice isolation for Windows calls. Keeps your voice clear and removes background voices and noise." />
+  <meta name="description" content="Real-time local AI voice isolation for Windows calls. Keeps your voice clear and removes background talkers and steady room noise." />
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><rect width="112" height="112" rx="25" fill="%23B7E35D"/><g transform="translate(12 12) scale(.88)" fill="%23182B24"><path d="M13 30Q13 24 19 24H45L67 50 45 76H19Q13 76 13 70V61H40L49 50 40 39H13Z"/><path d="M87 24H69L79 36 91 50 79 64 69 76H87Q93 76 93 70V30Q93 24 87 24Z"/></g></svg>' />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #F5F7F2;
       --surface: #FFFFFF;
+      --soft: #E9EEE5;
       --ink: #182B24;
       --muted: #5E6D63;
       --line: #DCE3DA;
-      --hero: #182B24;
-      --hero-ink: #F0F5EC;
-      --hero-muted: #BDCBBD;
+      --hero: #13221C;
+      --hero-card: #182B24;
+      --hero-line: #30453B;
+      --hero-ink: #F2F6EE;
+      --hero-muted: #B6C6B7;
       --accent: #B7E35D;
       --green: #356C40;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
@@ -29,69 +34,104 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
-    header {
+
+    /* Sticky glass navbar */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(245, 247, 242, 0.84);
+      border-bottom: 1px solid rgba(220, 227, 218, 0.8);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 28px;
+      gap: 16px;
     }
-    .brand {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .brand-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--ink);
-    }
+    .logo-svg { height: 28px; width: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
     .nav-link {
       color: var(--muted);
       text-decoration: none;
       font-size: 14px;
       font-weight: 500;
+      transition: color 0.15s;
     }
     .nav-link:hover { color: var(--ink); }
-    .hero {
-      background: var(--hero);
+    .nav-cta {
+      background: var(--ink);
       color: var(--hero-ink);
-      border-radius: 20px;
-      padding: 48px 36px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(24, 43, 36, 0.14);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 9px;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .nav-cta:hover { transform: translateY(-1px); background: #223B31; }
+    @media (max-width: 680px) {
+      .nav-link.hide-sm { display: none; }
+    }
+
+    /* Hero section */
+    .hero-band {
+      background:
+        radial-gradient(900px 420px at 78% 18%, rgba(183, 227, 93, 0.16), transparent 65%),
+        radial-gradient(600px 360px at 12% 85%, rgba(53, 108, 64, 0.28), transparent 65%),
+        var(--hero);
+      color: var(--hero-ink);
+      padding: 68px 22px 76px;
+      border-bottom: 1px solid var(--hero-line);
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+    @media (max-width: 880px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+      .hero-band { padding: 48px 20px 56px; }
     }
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(183, 227, 93, 0.14);
+      background: rgba(183, 227, 93, 0.13);
       color: var(--accent);
-      border: 1px solid rgba(183, 227, 93, 0.35);
+      border: 1px solid rgba(183, 227, 93, 0.34);
       border-radius: 999px;
-      padding: 5px 13px;
+      padding: 6px 14px;
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
     }
     h1 {
-      font-size: clamp(32px, 5vw, 46px);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 14px;
+      font-size: clamp(38px, 5.2vw, 56px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
     }
+    h1 span { color: var(--accent); }
     .subtitle {
       color: var(--hero-muted);
       font-size: 17px;
-      max-width: 580px;
+      max-width: 520px;
       margin-bottom: 28px;
     }
     .actions {
@@ -109,11 +149,12 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 15px;
-      padding: 13px 22px;
+      padding: 14px 24px;
       border-radius: 12px;
-      transition: transform 0.15s ease, filter 0.15s ease;
+      box-shadow: 0 10px 28px rgba(183, 227, 93, 0.25);
+      transition: transform 0.16s ease, filter 0.16s ease;
     }
-    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.04); }
     .btn-secondary {
       display: inline-flex;
       align-items: center;
@@ -122,40 +163,298 @@
       text-decoration: none;
       font-weight: 500;
       font-size: 14px;
-      padding: 12px 18px;
+      padding: 13px 18px;
       border-radius: 12px;
       border: 1px solid rgba(240, 245, 236, 0.22);
+      transition: background 0.15s;
     }
-    .btn-secondary:hover { background: rgba(255, 255, 255, 0.06); }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.07); }
     .meta {
       margin-top: 16px;
       font-size: 13px;
       color: var(--hero-muted);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
       gap: 14px;
-      margin-top: 22px;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 22px;
+
+    /* Realistic Mini Desktop Window */
+    .app-window {
+      background: var(--hero-card);
+      border: 1px solid var(--hero-line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.36);
     }
-    .card h2 {
-      font-size: 16px;
+    .win-titlebar {
+      background: #101C17;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hero-line);
+    }
+    .win-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
       font-weight: 600;
+      color: var(--hero-ink);
+    }
+    .win-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(183, 227, 93, 0.16);
+      color: var(--accent);
+    }
+    .win-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .power-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #12201A;
+      border: 1px solid rgba(183, 227, 93, 0.18);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .power-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: #23382D;
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 0 rgba(183, 227, 93, 0.4);
+      animation: pulseRing 2.6s infinite;
+    }
+    .power-btn.off {
+      border-color: #56695D;
+      color: #8CA092;
+      animation: none;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(183, 227, 93, 0.38); }
+      70% { box-shadow: 0 0 0 12px rgba(183, 227, 93, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(183, 227, 93, 0); }
+    }
+    .power-info h3 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+    .power-info p { font-size: 12px; color: var(--hero-muted); }
+
+    .wave-stage {
+      background: #101D18;
+      border: 1px solid var(--hero-line);
+      border-radius: 14px;
+      padding: 16px 12px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .wave-bar {
+      width: 5px;
+      border-radius: 999px;
+      transition: height 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+    .preview-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #111E19;
+      border: 1px solid var(--hero-line);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .toggle-btn {
+      border: 0;
+      background: transparent;
+      color: var(--hero-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .toggle-btn.active { background: var(--accent); color: var(--ink); }
+    .win-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--hero-muted);
+      padding-top: 4px;
+    }
+
+    /* App compatibility bar */
+    .compat-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 22px;
+    }
+    .compat-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .compat-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .compat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .compat-pill {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    /* Main content sections */
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 56px 22px 72px; }
+    .section-head { margin-bottom: 24px; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
       margin-bottom: 6px;
     }
-    .card p {
-      color: var(--muted);
-      font-size: 14px;
+    .section-title {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
     }
+
+    /* Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(24, 43, 36, 0.06);
+    }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    @media (max-width: 820px) {
+      .span-7, .span-5, .span-4 { grid-column: span 12; }
+    }
+    .bento-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .bento-card p { font-size: 14px; color: var(--muted); }
+    .mini-chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mini-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .kbd {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 0 var(--line);
+    }
+
+    /* 3-Step Onboarding Strip */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+    .step-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .step-card p { font-size: 14px; color: var(--muted); }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    details.faq {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+    details.faq summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.faq summary::after { content: "+"; font-size: 18px; color: var(--green); }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { margin-top: 10px; font-size: 14px; color: var(--muted); }
+
+    /* Bottom CTA */
+    .cta-box {
+      margin-top: 56px;
+      background: var(--hero);
+      color: var(--hero-ink);
+      border-radius: 22px;
+      padding: 40px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .cta-box h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .cta-box p { color: var(--hero-muted); font-size: 15px; }
+
     footer {
-      margin-top: 40px;
-      padding-top: 20px;
+      margin-top: 44px;
+      padding-top: 22px;
       border-top: 1px solid var(--line);
       color: var(--muted);
       font-size: 13px;
@@ -166,45 +465,232 @@
     }
     footer a { color: var(--green); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
+
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="#"><span class="brand-dot"></span>shüsh</a>
-      <a class="nav-link" href="https://github.com/MdWasimAslam/Shush" target="_blank" rel="noopener">GitHub →</a>
-    </header>
+  <header class="nav-bar">
+    <div class="nav-inner">
+      <a href="#" aria-label="shüsh home">
+        <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368.8 100" aria-hidden="true">
+          <g fill="#182B24">
+            <g transform="translate(0 5) scale(.90)">
+              <path d="M13 30Q13 24 19 24H45L67 50 45 76H19Q13 76 13 70V61H40L49 50 40 39H13Z"/>
+              <path d="M87 24H69L79 36 91 50 79 64 69 76H87Q93 76 93 70V30Q93 24 87 24Z"/>
+            </g>
+            <g transform="translate(106 1)"><g transform="translate(5 82) scale(0.04638671875 -0.04638671875)">
+              <path transform="translate(0 0)" d="M543 -26C819 -26 1011 112 1011 323C1011 478 913 570 700 612L500 651C419 668 372 703 372 757C372 820 433 869 534 869C638 869 710 806 712 721H985C979 941 799 1078 526 1078C251 1078 78 946 78 746C78 582 187 478 392 438L577 402C663 385 714 352 714 296C714 231 647 185 538 185C423 185 355 240 344 332H54C72 105 269 -26 543 -26Z"/>
+              <path transform="translate(985 0)" d="M399 587C399 751 484 824 606 824C729 824 800 749 800 607V0H1094V661C1094 928 949 1078 724 1078C575 1078 470 1013 399 897V1490H104V0H399Z"/>
+              <path transform="translate(2104 0)" d="M475 -22C627 -22 734 46 805 166V0H1094V1056H800V469C800 305 715 232 593 232C470 232 399 307 399 449V1056H104V395C104 128 250 -22 475 -22ZM376 1192C470 1192 539 1258 539 1347C539 1437 470 1503 376 1503C284 1503 215 1437 215 1347C215 1258 284 1192 376 1192ZM822 1192C915 1192 984 1258 984 1347C984 1437 915 1503 822 1503C729 1503 660 1437 660 1347C660 1258 729 1192 822 1192Z"/>
+              <path transform="translate(3223 0)" d="M543 -26C819 -26 1011 112 1011 323C1011 478 913 570 700 612L500 651C419 668 372 703 372 757C372 820 433 869 534 869C638 869 710 806 712 721H985C979 941 799 1078 526 1078C251 1078 78 946 78 746C78 582 187 478 392 438L577 402C663 385 714 352 714 296C714 231 647 185 538 185C423 185 355 240 344 332H54C72 105 269 -26 543 -26Z"/>
+              <path transform="translate(4208 0)" d="M399 587C399 751 484 824 606 824C729 824 800 749 800 607V0H1094V661C1094 928 949 1078 724 1078C575 1078 470 1013 399 897V1490H104V0H399Z"/>
+            </g></g>
+          </g>
+        </svg>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link hide-sm" href="#features">Features</a>
+        <a class="nav-link hide-sm" href="#setup">Setup</a>
+        <a class="nav-link hide-sm" href="#faq">FAQ</a>
+        <a class="nav-link" href="https://github.com/MdWasimAslam/Shush" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-cta" id="nav-download" href="https://github.com/MdWasimAslam/Shush/releases/latest/download/Shush-Windows-x64-Setup.exe">Download</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="hero">
-      <div class="pill" id="release-pill">Windows 10 / 11 · 100% Local AI</div>
-      <h1>Your voice. Nothing else.</h1>
-      <p class="subtitle">
-        Real-time caller voice isolation for Windows. Keeps your voice crystal clear and removes background talkers and steady room noise — completely on your CPU.
-      </p>
-      <div class="actions">
-        <a class="btn-primary" id="download-btn" href="https://github.com/MdWasimAslam/Shush/releases/latest/download/Shush-Windows-x64-Setup.exe">
-          ⬇ Download for Windows (.exe)
-        </a>
-        <a class="btn-secondary" href="https://github.com/MdWasimAslam/Shush/releases/latest" target="_blank" rel="noopener">
-          Release notes
-        </a>
+  <section class="hero-band">
+    <div class="hero-inner">
+      <div>
+        <div class="pill" id="release-pill"><span class="pill-dot"></span>Windows 10 / 11 · 100% Local AI</div>
+        <h1>Your voice.<br /><span>Nothing else.</span></h1>
+        <p class="subtitle">
+          Real-time caller voice isolation for Windows. Keeps your voice crystal clear and silences nearby talkers, TV, and room noise — running 100% on your CPU.
+        </p>
+        <div class="actions">
+          <a class="btn-primary" id="download-btn" href="https://github.com/MdWasimAslam/Shush/releases/latest/download/Shush-Windows-x64-Setup.exe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            Download for Windows (.exe)
+          </a>
+          <a class="btn-secondary" href="https://github.com/MdWasimAslam/Shush/releases/latest" target="_blank" rel="noopener">
+            All releases →
+          </a>
+        </div>
+        <div class="meta" id="release-meta">
+          <span>64-bit Windows installer</span>
+          <span>·</span>
+          <span>No account or cloud</span>
+          <span>·</span>
+          <span>Apache-2.0</span>
+        </div>
       </div>
-      <div class="meta" id="release-meta">64-bit Windows installer · Built on VoxLock</div>
+
+      <div class="app-window" aria-label="Interactive shüsh desktop preview">
+        <div class="win-titlebar">
+          <span class="win-brand">
+            <svg width="20" height="20" viewBox="0 0 112 112" aria-hidden="true">
+              <rect width="112" height="112" rx="25" fill="#B7E35D"/>
+              <g transform="translate(12 12) scale(.88)" fill="#182B24">
+                <path d="M13 30Q13 24 19 24H45L67 50 45 76H19Q13 76 13 70V61H40L49 50 40 39H13Z"/>
+                <path d="M87 24H69L79 36 91 50 79 64 69 76H87Q93 76 93 70V30Q93 24 87 24Z"/>
+              </g>
+            </svg>
+            shüsh
+          </span>
+          <span class="win-pill" id="preview-status">Local · Active</span>
+        </div>
+        <div class="win-body">
+          <div class="power-row">
+            <button type="button" class="power-btn" id="power-btn" aria-label="Toggle preview">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9m-6.4-6.4a9 9 0 1 0 12.8 0"/></svg>
+            </button>
+            <div class="power-info">
+              <h3 id="power-title">Protection active</h3>
+              <p id="power-sub">Keeping only your voice · Background suppressed</p>
+            </div>
+          </div>
+
+          <div class="wave-stage" id="wave-stage"></div>
+
+          <div class="preview-toggle">
+            <button type="button" class="toggle-btn" id="btn-raw">Room noise</button>
+            <button type="button" class="toggle-btn active" id="btn-clean">shüsh active</button>
+          </div>
+
+          <div class="win-stats">
+            <span>Latency: 40 ms</span>
+            <span>Model: Local INT8</span>
+            <span>Cloud: 0 B/s</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="compat-bar">
+    <div class="compat-inner">
+      <span class="compat-label">Works with every calling app</span>
+      <div class="compat-pills">
+        <span class="compat-pill">Zoom</span>
+        <span class="compat-pill">Microsoft Teams</span>
+        <span class="compat-pill">Discord</span>
+        <span class="compat-pill">Google Meet</span>
+        <span class="compat-pill">Slack</span>
+        <span class="compat-pill">Webex</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="reveal" id="features">
+      <div class="section-head">
+        <div class="eyebrow">Capabilities</div>
+        <h2 class="section-title">Studio-quiet calls without the cloud</h2>
+      </div>
+      <div class="bento">
+        <div class="bento-card span-7">
+          <div>
+            <h3>Target speaker isolation — not just noise gating</h3>
+            <p>Standard noise suppressors let nearby voices leak through. shüsh locks onto your voiceprint and removes other people speaking in the same room.</p>
+          </div>
+          <div class="mini-chip-row">
+            <span class="mini-chip">Automatic speaker lock</span>
+            <span class="mini-chip">Optional 5s voice sample</span>
+            <span class="mini-chip">Steady noise suppression</span>
+          </div>
+        </div>
+
+        <div class="bento-card span-5">
+          <div>
+            <h3>100% private &amp; on-device</h3>
+            <p>Powered by VoxLock and ONNX Runtime on your CPU. Model weights are SHA-256 verified locally.</p>
+          </div>
+          <div class="mini-chip-row">
+            <span class="mini-chip">~74 MB INT8 model</span>
+            <span class="mini-chip">Zero telemetry</span>
+          </div>
+        </div>
+
+        <div class="bento-card span-4">
+          <div>
+            <h3>Auto-start for calls</h3>
+            <p>Automatically activates protection when Zoom, Teams, Discord, Slack, or Webex opens.</p>
+          </div>
+          <div class="mini-chip-row"><span class="mini-chip">Runs in system tray</span></div>
+        </div>
+
+        <div class="bento-card span-4">
+          <div>
+            <h3>Global mute/isolate shortcut</h3>
+            <p>Toggle voice protection from any window without switching apps.</p>
+          </div>
+          <div><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">M</span></div>
+        </div>
+
+        <div class="bento-card span-4">
+          <div>
+            <h3>Before &amp; after mic test</h3>
+            <p>Record a quick 7-second clip inside the app to hear Original vs Processed audio side-by-side.</p>
+          </div>
+          <div class="mini-chip-row"><span class="mini-chip">Built-in waveform</span></div>
+        </div>
+      </div>
     </section>
 
-    <section class="grid">
-      <div class="card">
-        <h2>100% On-Device</h2>
-        <p>Runs locally with ONNX Runtime. No cloud servers, no subscriptions, and your audio never leaves your PC.</p>
+    <section class="reveal" id="setup" style="margin-top: 64px;">
+      <div class="section-head">
+        <div class="eyebrow">Onboarding</div>
+        <h2 class="section-title">Up and running in 3 steps</h2>
       </div>
-      <div class="card">
-        <h2>Isolates Only You</h2>
-        <p>Locks onto your voice automatically (or with a 5-second sample) to silence nearby chatter, TV, and fans.</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Pick your mic &amp; model</h3>
+          <p>Select your microphone, check your live input meter, and download the local ~74 MB AI model once.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Connect VB-CABLE</h3>
+          <p>Install VB-CABLE with one click, verify the audio route, and pick it as your mic in your calling app.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Choose voice mode</h3>
+          <p>Start immediately with Automatic detection or record a 5-second personal voice sample.</p>
+        </div>
       </div>
-      <div class="card">
-        <h2>Ready for Every Call</h2>
-        <p>Routes cleaned microphone audio via VB-CABLE into Zoom, Microsoft Teams, Discord, and Google Meet.</p>
+    </section>
+
+    <section class="reveal" id="faq" style="margin-top: 64px;">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2 class="section-title">Common questions</h2>
       </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>Does shüsh send my audio to any server?</summary>
+          <p>No. Everything runs locally on your Windows CPU using ONNX Runtime. The ~74 MB model is downloaded once from Hugging Face and SHA-256 verified.</p>
+        </details>
+        <details class="faq">
+          <summary>Why does it use VB-CABLE?</summary>
+          <p>VB-CABLE acts as a virtual microphone so Zoom, Teams, Discord, and Google Meet receive your cleaned audio stream instead of your raw physical mic.</p>
+        </details>
+        <details class="faq">
+          <summary>Do I need to record a voice sample?</summary>
+          <p>No. Automatic mode locks onto the primary speaker in the first few seconds of speech. Recording a 5-second sample is optional for stricter locking.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta-box reveal">
+      <div>
+        <h2>Ready for quieter calls?</h2>
+        <p>Download the latest Windows installer — free, open-source, and completely local.</p>
+      </div>
+      <a class="btn-primary" id="bottom-download" href="https://github.com/MdWasimAslam/Shush/releases/latest/download/Shush-Windows-x64-Setup.exe">
+        ⬇ Download for Windows (.exe)
+      </a>
     </section>
 
     <footer>
@@ -215,23 +701,75 @@
       </div>
       <div>Apache-2.0 License</div>
     </footer>
-  </div>
+  </main>
 
   <script>
+    const stage = document.getElementById("wave-stage");
+    const bars = Array.from({ length: 22 }, () => {
+      const el = document.createElement("div");
+      el.className = "wave-bar";
+      stage.appendChild(el);
+      return el;
+    });
+    let clean = true;
+    let tick = 0;
+    const btnRaw = document.getElementById("btn-raw");
+    const btnClean = document.getElementById("btn-clean");
+    const powerBtn = document.getElementById("power-btn");
+    const powerTitle = document.getElementById("power-title");
+    const powerSub = document.getElementById("power-sub");
+    const status = document.getElementById("preview-status");
+
+    const setMode = (isClean) => {
+      clean = isClean;
+      btnClean.classList.toggle("active", clean);
+      btnRaw.classList.toggle("active", !clean);
+      powerBtn.classList.toggle("off", !clean);
+      powerTitle.textContent = clean ? "Protection active" : "Protection bypassed";
+      powerSub.textContent = clean ? "Keeping only your voice · Background suppressed" : "Raw microphone with room noise";
+      status.textContent = clean ? "Local · Active" : "Bypassed";
+      status.style.color = clean ? "#B7E35D" : "#BDCBBD";
+    };
+    btnRaw.addEventListener("click", () => setMode(false));
+    btnClean.addEventListener("click", () => setMode(true));
+    powerBtn.addEventListener("click", () => setMode(!clean));
+
+    setInterval(() => {
+      tick += 0.16;
+      bars.forEach((bar, i) => {
+        const dist = (i - 10.5) / 6.5;
+        const env = Math.exp(-(dist * dist));
+        const val = clean
+          ? 10 + 56 * env * (0.4 + 0.6 * (0.5 + 0.5 * Math.sin(tick - i * 0.42)))
+          : 16 + 58 * (0.3 + 0.7 * Math.abs(Math.sin(tick * 2.1 + i * 1.7) * Math.cos(tick * 0.9 + i)));
+        bar.style.height = `${Math.round(val)}px`;
+        bar.style.backgroundColor = clean ? "#B7E35D" : "#6B8072";
+        bar.style.opacity = clean ? String(0.45 + 0.55 * env) : "0.72";
+      });
+    }, 85);
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
     fetch("https://api.github.com/repos/MdWasimAslam/Shush/releases/latest")
       .then((r) => (r.ok ? r.json() : null))
       .then((rel) => {
         if (!rel) return;
         const tag = rel.tag_name || "";
-        const pill = document.getElementById("release-pill");
-        const meta = document.getElementById("release-meta");
-        if (tag) pill.textContent = `Latest ${tag} · Windows 10 / 11`;
+        if (tag) {
+          document.getElementById("release-pill").innerHTML = `<span class="pill-dot"></span>Latest ${tag} · Windows 10 / 11`;
+        }
         const asset = (rel.assets || []).find((a) => a.name === "Shush-Windows-x64-Setup.exe")
           || (rel.assets || []).find((a) => a.name.endsWith(".exe"));
         if (asset) {
-          document.getElementById("download-btn").href = asset.browser_download_url;
+          ["download-btn", "nav-download", "bottom-download"].forEach((id) => {
+            document.getElementById(id).href = asset.browser_download_url;
+          });
           const mb = (asset.size / (1024 * 1024)).toFixed(1);
-          meta.textContent = `${asset.name} · ${mb} MB · 64-bit Windows installer`;
+          document.getElementById("release-meta").innerHTML =
+            `<span>${asset.name} (${mb} MB)</span><span>·</span><span>64-bit Windows installer</span><span>·</span><span>Apache-2.0</span>`;
         }
       })
       .catch(() => {});
